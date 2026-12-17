@@ -8,6 +8,15 @@ const canonical = new URL(process.env.DOCS_CANONICAL || process.env.DOCS_SITE_UR
 const pages = (section: string, entries: Record<string, string>) =>
     Object.entries(entries).map(([slug, text]) => ({ text, link: '/' + section + '/' + slug + '.html' }));
 
+const analytics: HeadConfig[] = process.env.NODE_ENV === 'production' ? [
+    ['script', {
+        defer: 'defer',
+        src: 'https://sys.pytes.net/script.js',
+        'data-website-id': '4919e1a6-ff21-4f34-b878-014aa91fad01',
+        'data-domains': 'docs.rat.md,ratmd.github.io',
+    }],
+] : [];
+
 const theme = createRatConfig({
     project: 'laravel-easybill-sdk',
     title: 'Laravel easybill SDK',
@@ -74,6 +83,7 @@ theme.themeConfig!.rat.footer.note = 'This independent SDK is not affiliated wit
 
 export default defineConfig({
     ...theme,
+    head: [...(theme.head ?? []), ...analytics],
     cleanUrls: false,
     srcDir: 'docs',
     sitemap: {
