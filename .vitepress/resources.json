@@ -1,0 +1,152 @@
+{
+    "Customers and contacts": [
+        {
+            "name": "Customer",
+            "text": "Customers",
+            "slug": "customers",
+            "description": "Find customers and suppliers by name, address or number. A single record can have both roles."
+        },
+        {
+            "name": "CustomerGroup",
+            "text": "Customer groups",
+            "slug": "customer-groups",
+            "description": "Organize customers into groups. Pass a group ID to the customer list to see its members."
+        },
+        {
+            "name": "Contact",
+            "text": "Contacts",
+            "slug": "contacts",
+            "description": "Manage individual contacts under a customer. Each call needs the parent customer ID."
+        }
+    ],
+    "Documents": [
+        {
+            "name": "Document",
+            "text": "Documents",
+            "slug": "documents",
+            "description": "Create invoices, quotes and other sales documents. Review a draft before finalizing, sending or converting it."
+        },
+        {
+            "name": "DocumentVersion",
+            "text": "Document versions",
+            "slug": "document-versions",
+            "description": "Inspect a document’s revision history and download a file from a specific version."
+        },
+        {
+            "name": "IncomingDocument",
+            "text": "Incoming documents",
+            "slug": "incoming-documents",
+            "description": "Upload supplier invoices and credit notes, review their extracted data and retrieve the original files."
+        },
+        {
+            "name": "Attachment",
+            "text": "Attachments",
+            "slug": "attachments",
+            "description": "Upload files and associate them with customers, projects or documents."
+        },
+        {
+            "name": "PostBox",
+            "text": "Post boxes",
+            "slug": "post-boxes",
+            "description": "Track outgoing email, fax and postal deliveries after sending a document."
+        },
+        {
+            "name": "PDFTemplate",
+            "text": "PDF templates",
+            "slug": "pdf-templates",
+            "description": "Find layouts available for a particular document type. This resource only lists templates."
+        },
+        {
+            "name": "TextTemplate",
+            "text": "Text templates",
+            "slug": "text-templates",
+            "description": "Store reusable text for documents and messages."
+        }
+    ],
+    "Payments": [
+        {
+            "name": "DocumentPayment",
+            "text": "Document payments",
+            "slug": "document-payments",
+            "description": "Record payments against an existing document and retrieve them by document ID or reference."
+        },
+        {
+            "name": "SEPAPayment",
+            "text": "SEPA payments",
+            "slug": "sepa-payments",
+            "description": "Prepare transfer or direct debit records for bank export. Creating a record does not move money."
+        }
+    ],
+    "Products and stock": [
+        {
+            "name": "Position",
+            "text": "Positions",
+            "slug": "positions",
+            "description": "Manage catalogue entries for products, services and reusable text."
+        },
+        {
+            "name": "PositionGroup",
+            "text": "Position groups",
+            "slug": "position-groups",
+            "description": "Organize catalogue entries into groups that can share a customer discount."
+        },
+        {
+            "name": "DiscountPosition",
+            "text": "Position discounts",
+            "slug": "position-discounts",
+            "description": "Set a customer-specific discount for a single catalogue position."
+        },
+        {
+            "name": "DiscountPositionGroup",
+            "text": "Position group discounts",
+            "slug": "position-group-discounts",
+            "description": "Apply a customer-specific discount to a group of catalogue positions."
+        },
+        {
+            "name": "Stock",
+            "text": "Stocks",
+            "slug": "stocks",
+            "description": "Review stock movements and record a change for a catalogue position."
+        },
+        {
+            "name": "SerialNumber",
+            "text": "Serial numbers",
+            "slug": "serial-numbers",
+            "description": "Track individual units of a product and check which serial numbers are in use."
+        }
+    ],
+    "Work management": [
+        {
+            "name": "Project",
+            "text": "Projects",
+            "slug": "projects",
+            "description": "Track work for a customer, including its status, budget and due date."
+        },
+        {
+            "name": "Task",
+            "text": "Tasks",
+            "slug": "tasks",
+            "description": "Manage work items with a status, priority and optional links to customers or projects."
+        },
+        {
+            "name": "TimeTracking",
+            "text": "Time tracking",
+            "slug": "time-tracking",
+            "description": "Record working time and review entries by project, user or date range."
+        }
+    ],
+    "Account and integrations": [
+        {
+            "name": "Login",
+            "text": "Logins",
+            "slug": "logins",
+            "description": "Look up administrators and assistants. Use their IDs to filter records by the responsible user."
+        },
+        {
+            "name": "Webhook",
+            "text": "Webhooks",
+            "slug": "webhooks",
+            "description": "Register an HTTPS endpoint for selected easybill events and maintain its subscription."
+        }
+    ]
+}
