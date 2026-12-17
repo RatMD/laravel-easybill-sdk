@@ -13,7 +13,17 @@
                         <Button :href="withBase('/guide/start.html')">Get started <IconArrowRight :size="19" /></Button>
                         <Button variant="outline" :href="withBase('/reference/overview.html')">API reference</Button>
                     </div>
-                    <p class="install"><code>{{ theme.rat.packageName }}</code></p>
+                    <div class="install-command">
+                        <button class="install" type="button" @click="copy" aria-label="Copy Composer install command">
+                            <span aria-hidden="true">$</span><code>{{ command }}</code>
+                            <IconCheck v-if="copied" :size="18" /><IconCopy v-else :size="18" />
+                        </button>
+                        <span role="status">
+                            <Transition name="copy-tip">
+                                <span v-if="status" class="copy-tooltip">{{ status }}</span>
+                            </Transition>
+                        </span>
+                    </div>
                 </div>
 
                 <div class="demo">
@@ -83,15 +93,40 @@
 </template>
 
 <script setup lang="ts">
+import { onUnmounted, ref } from 'vue';
 import { useData, withBase } from 'vitepress';
 import type { RatThemeConfig } from '@rat.md/vitepress-theme/config';
 import { Button, Eyebrow, Section } from '@rat.md/fur';
 import { Card, CardDescription, CardFooter, CardHeader, CardIcon, CardTitle } from '@rat.md/fur/card';
 import { TextLink } from '@rat.md/fur/text-link';
 import { CallToAction, CallToActionContent, CallToActionDescription, CallToActionTitle } from '@rat.md/fur/call-to-action';
-import { IconArrowRight, IconKey, IconUsers, IconFileInvoice } from '@tabler/icons-vue';
+import { IconArrowRight, IconKey, IconUsers, IconFileInvoice, IconCheck, IconCopy } from '@tabler/icons-vue';
 
 const { theme } = useData<RatThemeConfig>();
+const command = 'composer require ' + theme.value.rat.packageName;
+const copied = ref(false);
+const status = ref('');
+let timer: ReturnType<typeof setTimeout>;
+
+async function copy() {
+    try {
+        await navigator.clipboard.writeText(command);
+        copied.value = true;
+        status.value = 'Command copied';
+    } catch {
+        copied.value = false;
+        status.value = 'Select the command to copy it manually.';
+    }
+
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+        copied.value = false;
+        status.value = '';
+    }, copied.value ? 2000 : 4000);
+}
+
+onUnmounted(() => clearTimeout(timer));
+
 const guides = [
     { icon: IconKey, action: 'Configure the SDK', title: 'Connect an account', href: '/guide/configuration.html',
       text: 'Choose an authentication method and set the request limit for your plan.' },
@@ -125,14 +160,45 @@ h1 b, .install span { color: var(--color-secondary); }
 .lead { font-size: 18px; line-height: 1.65; color: #c6d0cc; max-width: 485px; margin: 24px 0 30px; }
 .actions, .install, .updates { display: flex; align-items: center; gap: 12px; }
 .actions { flex-wrap: wrap; flex-shrink: 0; }
+.install-command { position: relative; width: fit-content; max-width: 100%; margin-top: 24px; }
 .install {
-    margin-top: 24px;
     color: #e6ece9;
     font: 14px var(--vp-font-family-mono);
+    cursor: pointer;
     text-align: left;
     max-width: 100%;
 }
 .install code { user-select: all; overflow-wrap: anywhere; }
+.install svg { flex-shrink: 0; color: #b7c4c0; }
+.install:hover svg { color: var(--color-secondary); }
+.copy-tooltip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    right: -4px;
+    z-index: 1;
+    width: max-content;
+    max-width: 100%;
+    padding: 6px 10px;
+    background: #101214;
+    color: white;
+    box-shadow: 0 2px 8px #0003;
+    font-size: 13px;
+    line-height: 1.4;
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .copy-tip-enter-active { transition: opacity 160ms ease-out, translate 160ms ease-out; }
+    .copy-tip-leave-active { transition: opacity 120ms ease-in, translate 120ms ease-in; }
+    .copy-tip-enter-from, .copy-tip-leave-to { opacity: 0; translate: 0 5px; }
+}
+.copy-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 8px;
+    border: 5px solid transparent;
+    border-top-color: #101214;
+}
 .demo { min-width: 0; max-width: 550px; }
 .invoice { display: block; width: 100%; }
 .guides { padding: 48px 0 36px; }
